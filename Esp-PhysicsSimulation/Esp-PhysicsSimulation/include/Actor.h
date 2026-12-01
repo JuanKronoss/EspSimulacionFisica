@@ -262,9 +262,6 @@ class Actor
     return m_name;
   }
 
-  void
-  setTestFloat(const float value);
-
  protected:
   
   float m_testFloat = 0.0f;

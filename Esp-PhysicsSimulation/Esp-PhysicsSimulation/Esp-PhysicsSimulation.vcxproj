@@ -157,7 +157,31 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="source\Actor.cpp" />
+    <ClCompile Include="source\BoxColliderComponent.cpp" />
+    <ClCompile Include="source\Game.cpp" />
     <ClCompile Include="source\main.cpp" />
+    <ClCompile Include="source\PhysicsManager.cpp" />
+    <ClCompile Include="source\ResourceManager.cpp" />
+    <ClCompile Include="source\Scene.cpp" />
+    <ClCompile Include="source\SceneManager.cpp" />
+    <ClCompile Include="source\SpriteRendererComponent.cpp" />
+    <ClCompile Include="source\Transform.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\Actor.h" />
+    <ClInclude Include="include\BoxColliderComponent.h" />
+    <ClInclude Include="include\Component.h" />
+    <ClInclude Include="include\Event.h" />
+    <ClInclude Include="include\Game.h" />
+    <ClInclude Include="include\Module.h" />
+    <ClInclude Include="include\PhysicsManager.h" />
+    <ClInclude Include="include\Prerequisites.h" />
+    <ClInclude Include="include\ResourceManager.h" />
+    <ClInclude Include="include\Scene.h" />
+    <ClInclude Include="include\SceneManager.h" />
+    <ClInclude Include="include\SpriteRendererComponent.h" />
+    <ClInclude Include="include\Transform.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
