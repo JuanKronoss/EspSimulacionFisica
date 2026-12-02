@@ -31,7 +31,7 @@ BoxColliderComponent::update(const float /*deltaTime*/)
 {
   if (m_pOwner && m_pOwner->isDirty()) {
     // Update the bounds' position based on the owner's transform
-    const Transform& transform = m_pOwner->getTransform();
+    const Transform& transform = m_pOwner->getGlobalTransform();
     m_bounds.position = transform.getPosition();
     // Since the origin of the bounds is at its center, we need to adjust the position to account for that
     setBoundsAtCenter();

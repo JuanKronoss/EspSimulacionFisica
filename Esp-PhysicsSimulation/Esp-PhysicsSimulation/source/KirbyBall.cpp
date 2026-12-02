@@ -1,12 +1,11 @@
 #include "KirbyBall.h"
 
 #include "RigidBodyComponent.h"
-#include "Pivot.h"
 #include "Spring.h"
 
 #include <SFML/Graphics.hpp>
 
-KirbyBall::KirbyBall(WPtr<Pivot> _pPivot, WPtr<Spring> _pSpring, const String& _name, const Transform& _iniTransform)
+KirbyBall::KirbyBall(WPtr<Actor> _pPivot, WPtr<Spring> _pSpring, const String& _name, const Transform& _iniTransform)
   : Actor(_name, _iniTransform)
 {
   if (_pPivot.expired() || _pSpring.expired()) {
@@ -42,8 +41,8 @@ KirbyBall::fixedUpdate(const float fixedDeltaTime)
     const auto& pivotRigidBody = m_pPivot->getComponent<RigidBodyComponent>().lock();
     const sf::Vector2f pivotVelocity = pivotRigidBody ? pivotRigidBody->m_linearVelocity : sf::Vector2f(0.0f, 0.0f);
 
-    const sf::Vector2f pivotPosition = m_pPivot->getTransform().getPosition();
-    const sf::Vector2f kirbyPosition = getTransform().getPosition();
+    const sf::Vector2f pivotPosition = m_pPivot->getGlobalTransform().getPosition();
+    const sf::Vector2f kirbyPosition = getGlobalTransform().getPosition();
     const sf::Vector2f springForce = m_pSpring->getForce(pivotPosition, kirbyPosition, pivotVelocity, kirbyRigidBody->m_linearVelocity);
     // Apply the spring force to the KirbyBall actor's RigidBodyComponent
     kirbyRigidBody->applyForce(springForce);

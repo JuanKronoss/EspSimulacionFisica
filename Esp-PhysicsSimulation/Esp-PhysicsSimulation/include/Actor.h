@@ -16,7 +16,7 @@ class Component;
 /**
  * @brief Base class for all actors in the game.
  */
-class Actor
+class Actor : public std::enable_shared_from_this<Actor>
 {
  public:
   
@@ -140,15 +140,20 @@ class Actor
   rotate(const float deltaRotation);
 
   /**
-   * @brief Gets the transform of the actor.
+   * @brief Gets the global transform of the actor, which includes its position, rotation, and scale in the world space.
+   * 
+   * @return A reference to the actor's global transform.
+   */
+  Transform
+  getGlobalTransform() const;
+
+  /**
+   * @brief Gets the local transform of the actor.
    * 
    * @return A reference to the actor's transform.
    */
   Transform
-  getTransform() const
-  {
-    return m_transform;
-  }
+  getLocalTransform() const;
 
   /**
    * @brief Called when the actor collides with another actor.
@@ -304,14 +309,51 @@ class Actor
     return m_name;
   }
 
+  /**
+   * @brief Sets the parent actor of this actor, establishing a hierarchical relationship.
+   * 
+   * @param pParent A weak pointer to the parent actor.
+   * @param addToParentChildren If true, adds this actor to the parent's list of children. Default is true.
+   */
+  void
+  setParent(const WPtr<Actor> pParent, const bool addToParentChildren = true);
+
+  /**
+   * @brief Adds a child actor to this actor, establishing a hierarchical relationship.
+   * 
+   * @param pChild A weak pointer to the child actor.
+   * @param setChildParent If true, sets this actor as the parent of the child. Default is true.
+   */
+  void
+  addChild(const WPtr<Actor> pChild, const bool setChildParent = true);
+
+  /**
+   * @brief Sets the global position of the actor, taking into account its parent's transform if it has one.
+   * 
+   * @param position The new global position of the actor.
+   */
+  void
+  setGlobalPosition(const sf::Vector2f& position);
+
+  /**
+   * @brief Sets the global scale of the actor, taking into account its parent's transform if it has one.
+   * 
+   * @param scale The new global scale of the actor.
+   */
+  void
+  setGlobalRotation(const float rotation);
+  
  protected:
   
-  float m_testFloat = 0.0f;
   String m_name = "Actor"; // The name of the actor
   Transform m_initialTransform; // The initial transform of the actor, used for resetting the actor's state
   Transform m_transform;
   Vector<SPtr<Component>> m_components;
   Vector<String> m_tags;
+
+  SPtr<Actor> m_pParent; // A shared pointer to the parent actor, if any
+  Vector<SPtr<Actor>> m_pChildren; // A vector of shared pointers to the child actors, if any
+
   bool m_isActive = true; // Whether the actor is active and should be updated
   bool m_isDirty = false;
   bool m_toBeDestroyed = false; // Flag to indicate whether the actor should be destroyed at the end of the current frame

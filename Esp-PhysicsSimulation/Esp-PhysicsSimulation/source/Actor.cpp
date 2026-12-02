@@ -149,6 +149,26 @@ Actor::rotate(const float deltaRotation)
   m_isDirty = true;
 }
 
+Transform
+Actor::getGlobalTransform() const
+{
+  if(!m_pParent) {
+    return m_transform; // If the actor has no parent, its global transform is its local transform
+  }
+  // If the actor has a parent, its global transform is the combination of its local transform and its parent's global transform
+  Transform globalTransform = m_pParent->getGlobalTransform();
+  globalTransform.move(m_transform.getPosition());
+  globalTransform.rotate(m_transform.getRotation());
+  globalTransform.scale(m_transform.getScale().x, m_transform.getScale().y);
+  return globalTransform;
+}
+
+Transform
+Actor::getLocalTransform() const
+{
+  return m_transform; // The local transform is simply the actor's own transform
+}
+
 void
 Actor::onCollisionEnter(const WPtr<Actor> other, const sf::FloatRect& intersection)
 {
@@ -199,5 +219,68 @@ Actor::toggleActiveCollisions(const bool active) const
   if (!boxCollider.expired()) {
     boxCollider.lock()->setActive(active);
   }
+}
+
+void
+Actor::setParent(const WPtr<Actor> pParent, const bool addToParentChildren)
+{
+  if (pParent.expired()) {
+    m_pParent.reset(); // Clear the parent if the provided pointer is expired
+    return;
+  }
+  SPtr<Actor> pParentShared = pParent.lock();
+  if (pParentShared.get() == this) {
+    throw std::invalid_argument("An actor cannot be its own parent.");
+  }
+  m_pParent = pParentShared; // Set the new parent
+  if (addToParentChildren) {
+    pParentShared->addChild(shared_from_this(), false); // Add this actor to the parent's children without setting the parent again
+  }
+}
+
+void
+Actor::addChild(const WPtr<Actor> pChild, const bool setChildParent)
+{
+  if (pChild.expired()) {
+    return; // Do not add expired children
+  }
+  SPtr<Actor> pChildShared = pChild.lock();
+  if (pChildShared.get() == this) {
+    throw std::invalid_argument("An actor cannot be its own child.");
+  }
+  m_pChildren.push_back(pChildShared); // Add the child to the list of children
+  if (setChildParent) {
+    pChildShared->setParent(shared_from_this(), false); // Set this actor as the parent of the child without adding it again to the children
+  }
+}
+
+void
+Actor::setGlobalPosition(const sf::Vector2f& position)
+{
+  if (!m_pParent) {
+    setPosition(position.x, position.y);
+    return;
+  }
+
+  const sf::Vector2f parentPosition =
+    m_pParent->getGlobalTransform().getPosition();
+
+  setPosition(
+    position.x - parentPosition.x,
+    position.y - parentPosition.y);
+}
+
+void
+Actor::setGlobalRotation(const float rotation)
+{
+  if (!m_pParent) {
+    setRotation(rotation);
+    return;
+  }
+
+  const float parentRotation =
+    m_pParent->getGlobalTransform().getRotation();
+
+  setRotation(rotation - parentRotation);
 }
 

@@ -162,6 +162,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="source\Actor.cpp" />
+    <ClCompile Include="source\Articulation.cpp" />
     <ClCompile Include="source\BoxColliderComponent.cpp" />
     <ClCompile Include="source\Game.cpp" />
     <ClCompile Include="source\KirbyBall.cpp" />
@@ -178,6 +179,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Actor.h" />
+    <ClInclude Include="include\Articulation.h" />
     <ClInclude Include="include\BoxColliderComponent.h" />
     <ClInclude Include="include\Component.h" />
     <ClInclude Include="include\Event.h" />

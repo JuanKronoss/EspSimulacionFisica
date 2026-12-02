@@ -50,7 +50,7 @@ SpriteRendererComponent::update(const float /*deltaTime*/)
 {
   if (m_pOwner && m_pOwner->isDirty()) {
     // Update the sprite's position, rotation, and scale based on the owner's transform
-    const Transform& transform = m_pOwner->getTransform();
+    const Transform& transform = m_pOwner->getGlobalTransform();
     m_sprite.setPosition(transform.getPosition());
     m_sprite.setRotation(sf::degrees(transform.getRotation()));
     m_sprite.setScale(transform.getScale());
@@ -62,7 +62,7 @@ SpriteRendererComponent::fixedUpdate(const float /*fixedDeltaTime*/)
 {
   if (m_pOwner && m_pOwner->isDirty()) {
     // Update the sprite's position, rotation, and scale based on the owner's transform
-    const Transform& transform = m_pOwner->getTransform();
+    const Transform& transform = m_pOwner->getGlobalTransform();
     m_sprite.setPosition(transform.getPosition());
     m_sprite.setRotation(sf::degrees(transform.getRotation()));
     m_sprite.setScale(transform.getScale());

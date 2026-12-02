@@ -10,6 +10,7 @@
 #include "Scene.h"
 #include "Actor.h"
 #include "Pivot.h"
+#include "Articulation.h"
 #include "Spring.h"
 #include "KirbyBall.h"
 #include "RigidBodyComponent.h"
@@ -84,10 +85,85 @@ Game::loadActors()
   pivotActor->addComponent<RigidBodyComponent>();
   auto pivotRigidBody = pivotActor->getComponent<RigidBodyComponent>().lock();
   pivotRigidBody->m_gravityScale = 0.0f;
-  pivotRigidBody->m_linearDamping = 5.0f; // Set a high linear damping to reduce movement
-
+  pivotRigidBody->m_linearDamping = 2.5f; // Set a high linear damping to reduce movement
   // Add the Pivot actor to the scene
   scene.addActor(pivotActor);
+
+  /**Articulations**/
+  auto articulationActor1 = make_shared<Articulation>(m_pWindow,"Articulation1");
+  // Set the Pivot actor as the parent of the Articulation actor
+  articulationActor1->setParent(pivotActor);
+  // Set the position of the actor relative to its parent (Pivot)
+  articulationActor1->setPosition(100.0f, 0.0f);
+  // Set the scale of the actor so it is 40x40 pixels in size, considering thr parent's scale
+  auto& articulationTexture = resMan.getTexture("GrayBall");
+  scaleX = 40.0f / articulationTexture.getSize().x;
+  scaleY = 40.0f / articulationTexture.getSize().y;
+  articulationActor1->setScale(scaleX / pivotActor->getGlobalTransform().getScale().x, scaleY / pivotActor->getGlobalTransform().getScale().y);
+  // Add a SpriteRendererComponent to the Articulation actor
+  articulationActor1->addComponent<SpriteRendererComponent>(articulationTexture);
+  // Add the Articulation actor to the scene
+  scene.addActor(articulationActor1);
+
+  auto articulationActor2 = make_shared<Articulation>(m_pWindow, "Articulation2");
+  // Set the first Articulation actor as the parent of the second Articulation actor
+  articulationActor2->setParent(articulationActor1);
+  // Set the position of the actor relative to its parent (Articulation1)
+  articulationActor2->setPosition(100.0f, 0.0f);
+  // Set the scale of the actor so it is 40x40 pixels in size, considering the parent's scale
+  articulationActor2->setScale(scaleX / articulationActor1->getGlobalTransform().getScale().x, scaleY / articulationActor1->getGlobalTransform().getScale().y);
+  // Add a SpriteRendererComponent to the second Articulation actor
+  articulationActor2->addComponent<SpriteRendererComponent>(articulationTexture);
+  // Add the second Articulation actor to the scene
+  scene.addActor(articulationActor2);
+
+  auto articulationActor3 = make_shared<Articulation>(m_pWindow, "Articulation3");
+  // Set the second Articulation actor as the parent of the third Articulation actor
+  articulationActor3->setParent(articulationActor2);
+  // Set the position of the actor relative to its parent (Articulation2)
+  articulationActor3->setPosition(100.0f, 0.0f);
+  // Set the scale of the actor so it is 40x40 pixels in size, considering the parent's scale
+  articulationActor3->setScale(scaleX / articulationActor2->getGlobalTransform().getScale().x, scaleY / articulationActor2->getGlobalTransform().getScale().y);
+  // Add a SpriteRendererComponent to the third Articulation actor
+  articulationActor3->addComponent<SpriteRendererComponent>(articulationTexture);
+  // Add the third Articulation actor to the scene
+  scene.addActor(articulationActor3);
+
+  auto articulationActor4 = make_shared<Articulation>(m_pWindow, "Articulation4");
+  // Set the third Articulation actor as the parent of the fourth Articulation actor
+  articulationActor4->setParent(articulationActor3);
+  // Set the position of the actor relative to its parent (Articulation3)
+  articulationActor4->setPosition(100.0f, 0.0f);
+  // Set the scale of the actor so it is 40x40 pixels in size, considering the parent's scale
+  articulationActor4->setScale(scaleX / articulationActor3->getGlobalTransform().getScale().x, scaleY / articulationActor3->getGlobalTransform().getScale().y);
+  // Add a SpriteRendererComponent to the fourth Articulation actor
+  articulationActor4->addComponent<SpriteRendererComponent>(articulationTexture);
+  // Add the fourth Articulation actor to the scene
+  scene.addActor(articulationActor4);
+
+  auto articulationActor5 = make_shared<Articulation>(m_pWindow, "Articulation5");
+  // Set the fourth Articulation actor as the parent of the fifth Articulation actor
+  articulationActor5->setParent(articulationActor4);
+  // Set the position of the actor relative to its parent (Articulation4)
+  articulationActor5->setPosition(100.0f, 0.0f);
+  // Set the scale of the actor so it is 40x40 pixels in size, considering the parent's scale
+  articulationActor5->setScale(scaleX / articulationActor4->getGlobalTransform().getScale().x, scaleY / articulationActor4->getGlobalTransform().getScale().y);
+  // Add a SpriteRendererComponent to the fifth Articulation actor
+  articulationActor5->addComponent<SpriteRendererComponent>(articulationTexture);
+  // Add the fifth Articulation actor to the scene
+  scene.addActor(articulationActor5);
+
+  Vector<SPtr<Articulation>> articulationChain = {
+    articulationActor1,
+    articulationActor2,
+    articulationActor3,
+    articulationActor4,
+    articulationActor5
+  };
+
+  for (const auto& articulation : articulationChain) {
+    articulation->setChain(articulationChain);
+  }
 
   /**Spring**/
   auto springActor = make_shared<Spring>();
@@ -107,7 +183,7 @@ Game::loadActors()
 
   /**KirbyBall**/
   // Set the position of the actor to the center of the window
-  auto kirbyBallActor = make_shared<KirbyBall>(pivotActor, springActor);
+  auto kirbyBallActor = make_shared<KirbyBall>(articulationActor5, springActor);
   xPos = static_cast<float>(m_pWindow->getSize().x) * 0.5f;
   yPos = static_cast<float>(m_pWindow->getSize().y) * 0.65f;
   kirbyBallActor->setPosition(xPos, yPos);
