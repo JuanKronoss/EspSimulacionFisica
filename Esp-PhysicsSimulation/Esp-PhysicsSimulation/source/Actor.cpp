@@ -97,7 +97,7 @@ Actor::fixedUpdate(const float fixedDeltaTime)
   for (const auto& component : m_components) {
     component->fixedUpdate(fixedDeltaTime);
   }
-  m_isDirty = false;
+  //m_isDirty = false;
 }
 
 void
@@ -111,6 +111,41 @@ void
 Actor::move(const float deltaX, const float deltaY)
 {
   m_transform.move(deltaX, deltaY);
+  m_isDirty = true;
+}
+
+void
+Actor::move(const sf::Vector2f& delta)
+{
+  m_transform.move(delta);
+  m_isDirty = true;
+}
+
+void
+Actor::setScale(const float scaleX, const float scaleY)
+{
+  m_transform.setScale(scaleX, scaleY);
+  m_isDirty = true;
+}
+
+void
+Actor::scale(const float scaleX, const float scaleY)
+{
+  m_transform.scale(scaleX, scaleY);
+  m_isDirty = true;
+}
+
+void
+Actor::setRotation(const float rotation)
+{
+  m_transform.setRotation(rotation);
+  m_isDirty = true;
+}
+
+void
+Actor::rotate(const float deltaRotation)
+{
+  m_transform.rotate(deltaRotation);
   m_isDirty = true;
 }
 

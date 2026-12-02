@@ -9,11 +9,12 @@
 #include "SceneManager.h"
 #include "Scene.h"
 #include "Actor.h"
+#include "Pivot.h"
+#include "Spring.h"
+#include "KirbyBall.h"
+#include "RigidBodyComponent.h"
 #include "SpriteRendererComponent.h"
 #include "BoxColliderComponent.h"
-
-constexpr float FPS = 60.0f;
-constexpr float FRAME_RATE = 1.0f / FPS;
 
 Game::Game(const String& title, uint16 windowWidth, uint16 windowHeight, int16 posX, int16 posY)
 {
@@ -22,6 +23,7 @@ Game::Game(const String& title, uint16 windowWidth, uint16 windowHeight, int16 p
   //m_pWindow->setPosition({ posX, posY });
   initSystems();
   loadResources();
+  loadActors();
 }
 
 void
@@ -46,8 +48,84 @@ Game::shutDownSystems()
 void
 Game::loadResources()
 {
-  SceneManager& sceneManager = SceneManager::instance();
-  sceneManager.createScene("TestScene");
+  // Load textures
+  ResourceManager& resMan = ResourceManager::instance();
+  resMan.loadTexture("KirbyBall", TEXTURES_PATH + "KirbyBall.png");
+  resMan.loadTexture("BlackBall", TEXTURES_PATH + "BlackBall.png");
+  resMan.loadTexture("GrayBall", TEXTURES_PATH + "GrayBall.png");
+  resMan.loadTexture("Crate", TEXTURES_PATH + "Crate.png");
+  resMan.loadTexture("Spring", TEXTURES_PATH + "Spring.png");
+
+}
+
+void
+Game::loadActors()
+{
+  ResourceManager& resMan = ResourceManager::instance();
+  SceneManager& sceneMan = SceneManager::instance();
+  sceneMan.createScene("TestScene");
+  Scene& scene = *sceneMan.getActiveScene();
+
+  // Create and add actors to the scene
+
+  /**Pivot**/
+  auto pivotActor = make_shared<Pivot>(m_pWindow, "Pivot");
+  // Set the position of the actor to the top center of the window
+  float xPos = static_cast<float>(m_pWindow->getSize().x) * 0.5f;
+  float yPos = static_cast<float>(m_pWindow->getSize().y) * 0.1f;
+  pivotActor->setPosition(xPos, yPos);
+  // Set the scale of the actor so it is 55x55 pixels in size
+  auto& pivotTexture = resMan.getTexture("BlackBall");
+  float scaleX = 55.0f / pivotTexture.getSize().x;
+  float scaleY = 55.0f / pivotTexture.getSize().y;
+  pivotActor->setScale(scaleX, scaleY);
+  // Add a SpriteRendererComponent and RigidBodyComponent to the Pivot actor
+  pivotActor->addComponent<SpriteRendererComponent>(pivotTexture);
+  pivotActor->addComponent<RigidBodyComponent>();
+  auto pivotRigidBody = pivotActor->getComponent<RigidBodyComponent>().lock();
+  pivotRigidBody->m_gravityScale = 0.0f;
+  pivotRigidBody->m_linearDamping = 5.0f; // Set a high linear damping to reduce movement
+
+  // Add the Pivot actor to the scene
+  scene.addActor(pivotActor);
+
+  /**Spring**/
+  auto springActor = make_shared<Spring>();
+  // Set the position of the actor to the center of the window
+  //xPos = static_cast<float>(m_pWindow->getSize().x) * 0.5f;
+  //yPos = static_cast<float>(m_pWindow->getSize().y) * 0.5f;
+  //springActor->setPosition(xPos, yPos);
+  //// Set the scale of the actor so it is 50x50 pixels in size
+  //auto& springTexture = resMan.getTexture("Spring");
+  //scaleX = 50.0f / springTexture.getSize().x;
+  //scaleY = 50.0f / springTexture.getSize().y;
+  //springActor->setScale(scaleX, scaleY);
+  //// Add a SpriteRendererComponent to the Spring actor
+  //springActor->addComponent<SpriteRendererComponent>(springTexture);
+  // Add the Spring actor to the scene
+  scene.addActor(springActor);
+
+  /**KirbyBall**/
+  // Set the position of the actor to the center of the window
+  auto kirbyBallActor = make_shared<KirbyBall>(pivotActor, springActor);
+  xPos = static_cast<float>(m_pWindow->getSize().x) * 0.5f;
+  yPos = static_cast<float>(m_pWindow->getSize().y) * 0.65f;
+  kirbyBallActor->setPosition(xPos, yPos);
+  // Set the scale of the actor so it is 50x50 pixels in size
+  auto& kirbyTexture = resMan.getTexture("KirbyBall");
+  scaleX = 50.0f / kirbyTexture.getSize().x;
+  scaleY = 50.0f / kirbyTexture.getSize().y;
+  kirbyBallActor->setScale(scaleX, scaleY);
+  // Add a SpriteRendererComponent, BoxColliderComponent, and RigidBodyComponent to the KirbyBall actor
+  kirbyBallActor->addComponent<SpriteRendererComponent>(kirbyTexture);
+  kirbyBallActor->addComponent<BoxColliderComponent>(sf::Vector2f(0.0f, 0.0f), sf::Vector2f(50.0f, 50.0f));
+  kirbyBallActor->addComponent<RigidBodyComponent>();
+  auto kirbyRigidBody = kirbyBallActor->getComponent<RigidBodyComponent>().lock();
+  kirbyRigidBody->m_gravityScale = 981.0f; // Set gravity scale to simulate gravity
+  kirbyRigidBody->m_linearDamping = 0.5f; // Set a lower linear damping to allow for smoother movement
+  // Add the KirbyBall actor to the scene
+  scene.addActor(kirbyBallActor);
+
 }
 
 void
@@ -74,7 +152,7 @@ Game::run()
       static float accumulator = 0.0f;
       accumulator += deltaTime;
       while (accumulator >= FRAME_RATE) {
-        updateScene(*sceneMan.getActiveScene(), FRAME_RATE);
+        fixedUpdateScene(*sceneMan.getActiveScene(), FRAME_RATE);
         physicsMan.handleCollisions(sceneMan.getActiveScene()->getActors());
         accumulator -= FRAME_RATE;
       }
@@ -150,7 +228,7 @@ Game::renderScene(const Scene& scene)
         sf::RectangleShape debugShape(sf::Vector2f(bounds.size.x, bounds.size.y));
         debugShape.setPosition(sf::Vector2f(bounds.position.x, bounds.position.y));
         debugShape.setFillColor(sf::Color::Transparent);
-        debugShape.setOutlineColor(sf::Color::Red);
+        debugShape.setOutlineColor(sf::Color::Green);
         debugShape.setOutlineThickness(1.0f);
         m_pWindow->draw(debugShape);
       }

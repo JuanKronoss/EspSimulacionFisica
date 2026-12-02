@@ -79,3 +79,40 @@ using IsBaseOf = std::is_base_of<Base, Derived>;
 const String ASSETS_PATH = "Assets/";
 const String TEXTURES_PATH = ASSETS_PATH + "Textures/";
 const String FONTS_PATH = ASSETS_PATH + "Fonts/";
+
+constexpr float FPS = 60.0f;
+constexpr float FRAME_RATE = 1.0f / FPS;
+constexpr float FIXED_TIME_STEP = FRAME_RATE;
+
+/**
+ * @brief enum that represents the possible movement integrations
+ */
+enum MOVEMENT_MODE
+{
+  kEULER = 0,
+  kVERLET,
+
+  kM_COUNT
+};
+
+/**
+ * @brief enum that represents the possible movement integrations
+ */
+enum KINEMATICS
+{
+  kFORWARD = 0,
+  kINVERSE,
+
+  kK_COUNT
+};
+
+/**
+ * @brief enum that represents the possible inverse kinematics
+ */
+enum IKs
+{
+  kFABRIK = 0,
+  kCCD,
+
+  kI_COUNT
+};

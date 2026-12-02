@@ -98,6 +98,48 @@ class Actor
   move(const float deltaX, const float deltaY);
 
   /**
+   * @brief Moves the actor by the specified vector.
+   * 
+   * @param delta The vector by which to move the actor.
+   */
+  void
+  move(const sf::Vector2f& delta);
+
+  /**
+   * @brief Sets the scale of the actor.
+   * 
+   * @param scaleX The scale factor along the x-axis.
+   * @param scaleY The scale factor along the y-axis.
+   */
+  void
+  setScale(const float scaleX, const float scaleY);
+
+  /**
+   * @brief Scales the actor by the specified factors.
+   * 
+   * @param scaleX The scale factor along the x-axis.
+   * @param scaleY The scale factor along the y-axis.
+   */
+  void
+  scale(const float scaleX, const float scaleY);
+
+  /**
+   * @brief Sets the rotation of the actor.
+   * 
+   * @param rotation The new rotation in degrees.
+   */
+  void
+  setRotation(const float rotation);
+
+  /**
+   * @brief Rotates the actor by the specified amount.
+   * 
+   * @param deltaRotation The amount to rotate the actor, in degrees.
+   */
+  void
+  rotate(const float deltaRotation);
+
+  /**
    * @brief Gets the transform of the actor.
    * 
    * @return A reference to the actor's transform.

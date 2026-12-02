@@ -96,6 +96,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>.\include\;$(DEVLIBS)SFML/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -114,6 +115,7 @@
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>.\include\;$(DEVLIBS)SFML/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -130,12 +132,13 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>.\include\;$(DEVLIBS)SFML/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(DEVLIBS)SFML\build_$(PlatformTarget)\lib\$(Configuration);$(DEVLIBS)SFML\extlibs\bin\$(PlatformTarget);$(DEVLIBS)SFML\extlibs\libs-msvc-universal\$(PlatformTarget);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>freetype.lib;sfml-audio-s-d.lib;sfml-graphics-s-d.lib;sfml-network-s-d.lib;sfml-system-s-d.lib;sfml-window-s-d.lib;sfml-main-s-d.lib;opengl32.lib;winmm.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>freetyped.lib;sfml-audio-s-d.lib;sfml-graphics-s-d.lib;sfml-network-s-d.lib;sfml-system-s-d.lib;sfml-window-s-d.lib;sfml-main-d.lib;opengl32.lib;winmm.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -148,6 +151,7 @@
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>.\include\;$(DEVLIBS)SFML/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -160,11 +164,15 @@
     <ClCompile Include="source\Actor.cpp" />
     <ClCompile Include="source\BoxColliderComponent.cpp" />
     <ClCompile Include="source\Game.cpp" />
+    <ClCompile Include="source\KirbyBall.cpp" />
     <ClCompile Include="source\main.cpp" />
     <ClCompile Include="source\PhysicsManager.cpp" />
+    <ClCompile Include="source\Pivot.cpp" />
     <ClCompile Include="source\ResourceManager.cpp" />
+    <ClCompile Include="source\RigidBodyComponent.cpp" />
     <ClCompile Include="source\Scene.cpp" />
     <ClCompile Include="source\SceneManager.cpp" />
+    <ClCompile Include="source\Spring.cpp" />
     <ClCompile Include="source\SpriteRendererComponent.cpp" />
     <ClCompile Include="source\Transform.cpp" />
   </ItemGroup>
@@ -174,12 +182,16 @@
     <ClInclude Include="include\Component.h" />
     <ClInclude Include="include\Event.h" />
     <ClInclude Include="include\Game.h" />
+    <ClInclude Include="include\KirbyBall.h" />
     <ClInclude Include="include\Module.h" />
     <ClInclude Include="include\PhysicsManager.h" />
+    <ClInclude Include="include\Pivot.h" />
     <ClInclude Include="include\Prerequisites.h" />
     <ClInclude Include="include\ResourceManager.h" />
+    <ClInclude Include="include\RigidBodyComponent.h" />
     <ClInclude Include="include\Scene.h" />
     <ClInclude Include="include\SceneManager.h" />
+    <ClInclude Include="include\Spring.h" />
     <ClInclude Include="include\SpriteRendererComponent.h" />
     <ClInclude Include="include\Transform.h" />
   </ItemGroup>

@@ -58,6 +58,11 @@ private:
   void
   loadResources();
 
+  /**
+   * @brief Loads actors into the scene, initializing their components and properties.
+   */
+  void
+  loadActors();
 
   /**
    * @brief Handles window events and player input, such as closing the window or pausing the game.
@@ -89,17 +94,15 @@ private:
   void
   renderUI() {};
 
-
   void
   resetGame();
-
 
 private:
 
   SPtr<sf::RenderWindow> m_pWindow;
 
   bool m_isDebugMode = false; // Flag to enable/disable debug mode for additional logging or visual aids
-  bool m_isPaused = true; // Flag to indicate whether the game is paused
+  bool m_isPaused = false; // Flag to indicate whether the game is paused
   bool m_isGameOver = false; // Flag to indicate whether the game is over
 };
 

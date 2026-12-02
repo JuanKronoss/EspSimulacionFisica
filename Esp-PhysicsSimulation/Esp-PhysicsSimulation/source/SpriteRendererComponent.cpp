@@ -4,6 +4,10 @@
 SpriteRendererComponent::SpriteRendererComponent(const sf::Texture& _texture, bool centerOrigin, const sf::IntRect& intRect)
   : m_texture(_texture), m_sprite(m_texture)
 {
+  if (intRect != sf::IntRect()) {
+    m_sprite.setTextureRect(intRect);
+  }
+
   if (centerOrigin) {
     setOriginAtCenter(intRect);
   }
@@ -56,5 +60,11 @@ SpriteRendererComponent::update(const float /*deltaTime*/)
 void
 SpriteRendererComponent::fixedUpdate(const float /*fixedDeltaTime*/)
 {
-
+  if (m_pOwner && m_pOwner->isDirty()) {
+    // Update the sprite's position, rotation, and scale based on the owner's transform
+    const Transform& transform = m_pOwner->getTransform();
+    m_sprite.setPosition(transform.getPosition());
+    m_sprite.setRotation(sf::degrees(transform.getRotation()));
+    m_sprite.setScale(transform.getScale());
+  }
 }

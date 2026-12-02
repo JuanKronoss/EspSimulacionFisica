@@ -34,6 +34,14 @@ class Transform
    */
   void
   move(const float deltaX, const float deltaY);
+
+  /**
+   * @brief Moves the transform by the specified vector.
+   * 
+   * @param delta The vector by which to move the transform.
+   */
+  void
+  move(const sf::Vector2f& delta);
   
   /**
    * @brief Scales the transform by the specified factors.

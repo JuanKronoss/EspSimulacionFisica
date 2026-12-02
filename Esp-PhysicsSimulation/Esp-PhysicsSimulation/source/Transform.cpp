@@ -15,6 +15,12 @@ Transform::move(const float deltaX, const float deltaY)
 }
 
 void
+Transform::move(const sf::Vector2f& delta)
+{
+  m_position += delta;
+}
+
+void
 Transform::scale(const float scaleX, const float scaleY)
 {
   m_scale.x *= scaleX;
